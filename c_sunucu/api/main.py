@@ -348,6 +348,7 @@ def _coord_in_footprint(ra: float, dec: float, wcs: dict, margin: float = 1.5) -
     dra = abs(ra - wcs["ra"])
     if dra > 180:
         dra = 360 - dra
+    dra *= math.cos(math.radians(dec))  # RA farkını gökteki açıya çevir
     ddec = abs(dec - wcs["dec"])
     return dra <= ra_half and ddec <= dec_half
 
