@@ -627,6 +627,8 @@ def _extract_cutout(fits_bytes: bytes, ra: float, dec: float, size: int = 31) ->
             half = size // 2
             img_data = img_hdu.data
             h, w = img_data.shape
+            if not (0 <= px < w and 0 <= py < h):
+                return None  # hedef bu dedektörün dışında
             x0, y0 = max(0, px - half), max(0, py - half)
             x1, y1 = min(w, px + half + 1), min(h, py + half + 1)
 
